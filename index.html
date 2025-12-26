@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li>
+                    <a href="#mainInfo">Главная информация</a>
+                </li>
+                <li>
+                    <a href="#form">Форма</a>
+                </li>
+                <li>
+                    <a href="#favSites">Любимые сайты</a>
+                </li>
+                <li>
+                    <a href="#contacts">Контакты</a>
+                </li>
+                <li>
+                    <a href="#experience">Мой опыт</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="mainInfo">
+        <h1>Портфолио</h1>
+        <h2>Главная информация</h2>
+        <div class="main-info">
+            <div class="main-img">
+                <img src="images/main.jpg" alt="main">
+            </div>
+            <div class="decription">
+                <p>Гридина Ксения Александровна - Lorem ipsum, dolor sit amet consectetur adipisicing elit. Numquam natus, culpa voluptatem, pariatur sequi optio accusantium doloremque voluptates deleniti a dolorem velit! Sed quasi excepturi nam delectus nesciunt neque error!</p>
+            </div>
+        </div>
+<script>
+const STORAGE_KEY = 'work_experience';
+
+
+document.addEventListener('DOMContentLoaded', loadTable);
+
+function loadTable() {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+        { place: 'ООО "Шпалы"', position: 'Шпалоукладчик', time: '6 мес.' },
+        { place: 'ПАО "Сбербанк"', position: 'Звонилка', time: '1 год' },
+        { place: 'ООО "ЭТАЖИ"', position: 'Риелтор', time: '6 мес.' },
+        { place: 'ООО "КАРС"', position: 'Официант', time: '1 год' }
+    ];
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+    const tbody = document.querySelector('#workTable tbody');
+    tbody.innerHTML = '';
+
+    data.forEach((row, index) => {
+        tbody.innerHTML += `
+            <tr>
+                <td>${row.place}</td>
+                <td>${row.position}</td>
+                <td>${row.time}</td>
+                <td><button onclick="deleteRow(${index})">Удалить</button></td>
+            </tr>
+        `;
+    });
+}
+
+function addRow() {
+    const place = prompt('Место работы');
+    const position = prompt('Должность');
+    const time = prompt('Длительность');
+
+    if (!place || !position || !time) return;
+
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    data.push({ place, position, time });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    loadTable();
+}
+
+function deleteRow(index) {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    data.splice(index, 1);
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    loadTable();
+}
+</script>
+
+        </section>
+            <div class="section-end"></div>
+        <section id="form">
+            <h3>Напишите о себе в форму и мы рассмотри вас:</h3>
+            <form>
+                <div>
+                    Имя:<input type = "name" required><br>
+                </div>
+
+                <div>
+                    E-mail:<input type = "email" required><br>
+                </div>
+
+                <div>
+                    Телефон:<input type = "number" required>
+                </div>
+                <input type = "submit">
+            </form>
+        </section>
+            <div class="section-end"></div>
+        <section id="favSites">
+            <h4>Любимые сайты:</h4>
+            <ul>
+                <li>
+                    <a href="https://omgtu.ru">ОмГТУ</a>
+                </li>
+                <li>
+                    <a href="https://www.gosuslugi.ru/">ГосУслуги</a>
+                </li>
+                <li>
+                    <a href="https://soundcloud.com/">SoundCloud</a>
+                </li>
+            </ul>
+        </section>
+            <div class="section-end"></div>
+        <section id="contacts">
+            <h5>Контакты:</h5>
+            <ul>
+                <li>
+                    <a href="tel:+79081119120">Позвонить мне</a>
+                </li>
+                <li>
+                    <a href="mailto:gridina_78@list.ru">Написать мне на почту</a>
+                </li>
+            </ul>
+        </section>
+            <div class="section-end"></div>
+        <section id="experience">
+            <h5>Мой опыт:</h5>
+            <button onclick="addRow()">Добавить строку</button>
+
+            <table border="2" id="workTable">
+                <thead>
+                    <tr>
+                        <th>Место</th>
+                        <th>Должность</th>
+                        <th>Длительность</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+            </table>
+        </section>
+    <div class="slider">
+    <div class="slides">
+        <div class="slide">
+            <img src="images/images1.jpg" alt="Слайд 1">
+        </div>
+        <div class="slide">
+            <img src="images/images2.jpg" alt="Слайд 2">
+        </div>
+        <div class="slide">
+            <img src="images/images3.jpg" alt="Слайд 3">
+        </div>
+        <div class="slide">
+            <img src="images/images.jpg" alt="Слайд 4">
+        </div>
+    </div>
+
+    <button class="prev">‹</button>
+    <button class="next">›</button>
+</div>
+
+<script>
+const slides = document.querySelector('.slides');
+const slideCount = document.querySelectorAll('.slide').length;
+let index = 0;
+
+function showSlide(i) {
+    slides.style.transform = `translateX(${-400 * i}px)`;
+}
+
+document.querySelector('.next').addEventListener('click', () => {
+    index = (index + 1) % slideCount;
+    showSlide(index);
+});
+
+document.querySelector('.prev').addEventListener('click', () => {
+    index = (index - 1 + slideCount) % slideCount;
+    showSlide(index);
+});
+
+setInterval(() => {
+    index = (index + 1) % slideCount;
+    showSlide(index);
+}, 5000);
+</script>
+
+
+    </main>
+    
+</body>
+</html>
